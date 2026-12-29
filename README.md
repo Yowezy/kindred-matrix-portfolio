@@ -1,40 +1,28 @@
-# Yassin Khalid Portfolio
+# Yassin Khalid — Portfolio
 
-Experimental portfolio landing page with dot-matrix hands hero.
+Personal portfolio of Yassin Khalid Mohameddin, a Riyadh-based Strategic Product Designer working across EdTech, FinTech, PropTech, and GovTech.
 
-Live: https://yassin-khalid-portfolio.vercel.app
+**Live:** https://yassin-khalid-portfolio.vercel.app
 
-## Tech stack
+## About
 
-- **Plain HTML, CSS, and vanilla JavaScript** — no framework, no build step.
-- **Canvas 2D** renders the dot-matrix hands every frame (drift, breathe, roll, glitch pose dissolve).
-- **WebAudio** synthesizes the Badinerie (Nokia-style) ringtone in the browser; no audio file.
-- **Inter** from Google Fonts.
-- Images (project thumbnails, signature, CV PDF) are currently **inlined as base64 data URIs** inside `index.html`, which is why the file is ~16 MB. A future cleanup should split assets into an `assets/` folder and compress images.
-
-## Run locally
-
-Open `index.html` in a browser, or serve the folder:
-
-```bash
-python3 -m http.server 8000
-# then open http://localhost:8000
-```
-
-## Deploy
-
-Static site — deploy the folder as-is on Vercel, GitHub Pages, or Netlify. No build command, no environment variables.
+Complex products, made simple. This site presents selected work (Sahl, Noble's Takaful Report, GASTAT, Najiz Pay, Marn, Tasweah, ILFEN, Sekaya), experience, and creative tools including 3D ASCII Art Lab and Inkbleed.
 
 ## Structure
 
-```text
-.
-├── index.html   # entire site: markup + styles + scripts + inlined assets
-└── README.md
+- `index.html` — the complete single-page site (markup, styles, and scripts)
+- `assets/` — images, logos, and the CV PDF referenced by the page
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder with any static file server:
+
+```bash
+npx serve .
 ```
 
-## Notes
+## Contact
 
-- Mobile: hamburger menu, medium-weight hand dots, right fingertip ~5px above left.
-- Sound starts on entry where the browser allows it, otherwise on first interaction; mute toggle bottom-right.
-- Planned: page-by-page redesign, copywriting, Arabic RTL version, use cases from Figma materials, split assets, GitHub + Vercel auto-deploy.
+- LinkedIn: https://www.linkedin.com/in/yassin-khalid-65511312b
+- GitHub: https://github.com/Yowezy
+- Email: Yassinxdd@gmail.com
