@@ -10,7 +10,9 @@ Complex products, made simple. This site presents selected work (Sahl, Noble's T
 
 ## Structure
 
-- `index.html` — the complete single-page site (markup, styles, and scripts)
+- `index.html` — page markup only (plus a small inline theme script that must run before first paint)
+- `css/` — styles in load order: `tokens`, `nav-hero`, `sheets`, `cards`, `about-contact`, `buttons-footers`, `responsive`
+- `js/` — one file per behaviour: `hands`, `nav`, `work-globe`, `bento`, `experience-map`, `contact-copy`, `theme`, `tools-ascii`, `page-footers`, `back-to-top`
 - `assets/` — images, logos, and the CV PDF referenced by the page
 
 ## Run locally

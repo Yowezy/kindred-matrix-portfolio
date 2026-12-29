@@ -1,0 +1,112 @@
+    :root{
+    color-scheme:light;
+    --bg:#EEECE8;--ink:#111111;--mute:#9a9a9a;--sub:#5f5f5f;--nav-h:96px;
+    --nav-ink:#3a3a3a;--nav-ink-hover:#000;
+    --btn-bg:#111;--btn-ink:#fff;
+    --ghost-border:rgba(17,17,17,.24);--ghost-border-h:rgba(17,17,17,.5);
+    --ghost-bg:rgba(238,236,232,.92);--ghost-bg-h:#fff;
+    --nav-bg:rgba(238,236,232,.86);--nav-bg-soft:rgba(238,236,232,.55);
+    --nav-hair:rgba(17,17,17,.07);
+    --hair:rgba(17,17,17,.1);--hair-14:rgba(17,17,17,.14);
+    --hair-16:rgba(17,17,17,.16);--hair-18:rgba(17,17,17,.18);
+    --hair-38:rgba(17,17,17,.38);--hair-40:rgba(17,17,17,.4);
+    --raise:rgba(255,255,255,.72);--raise-soft:rgba(255,255,255,.55);
+    --raise-ghost:rgba(255,255,255,.6);--raise-hi:#fff;
+    --map-tag-bg:rgba(255,255,255,.88);--map-bg:#EAE7E1;
+    --panel-hi:rgba(255,255,255,.8);
+    --prose:#3a3a3a;--edu-h:#595959;
+    --small-grey:#5c5954;--contact-small:#69655F;--go:#a7a39d;
+    --menu-hover:#EAE6DE;--menu-press:#E1DBD0;
+    --focus:#2563eb;--focus-strong:#1d4ed8;
+    --mail-line:rgba(37,99,235,.5);
+    --seg-on-ink:#F5F3EF;--copied-ink:#fff;
+    --toggle-shadow:0 1px 2px rgba(17,17,17,.06),0 8px 18px -12px rgba(17,17,17,.35);
+  }
+  /* Dark experiment: a deep warm near-black in the same family as
+     the beige — never pure black, never blue-grey. Surfaces step
+     one shade lighter than the page, ink turns warm off-white,
+     and the blue lifts only as far as contrast on dark requires. */
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#16130F;--ink:#F2EEE6;--mute:#8E887C;--sub:#B9B2A6;
+    --nav-ink:#CFC8BA;--nav-ink-hover:#fff;
+    --btn-bg:#F2EEE6;--btn-ink:#16130F;
+    --ghost-border:rgba(242,238,230,.28);--ghost-border-h:rgba(242,238,230,.55);
+    --ghost-bg:rgba(22,19,15,.82);--ghost-bg-h:#2A251F;
+    --nav-bg:rgba(22,19,15,.86);--nav-bg-soft:rgba(22,19,15,.55);
+    --nav-hair:rgba(242,238,230,.09);
+    --hair:rgba(242,238,230,.12);--hair-14:rgba(242,238,230,.16);
+    --hair-16:rgba(242,238,230,.2);--hair-18:rgba(242,238,230,.22);
+    --hair-38:rgba(242,238,230,.42);--hair-40:rgba(242,238,230,.45);
+    --raise:rgba(242,238,230,.08);--raise-soft:rgba(242,238,230,.06);
+    --raise-ghost:rgba(242,238,230,.07);--raise-hi:#2E2921;
+    --map-tag-bg:rgba(33,29,24,.88);--map-bg:#1D1914;
+    --panel-hi:rgba(255,255,255,.06);
+    --prose:#D8D2C6;--edu-h:#A79F92;
+    --small-grey:#A79F92;--contact-small:#A79F92;--go:#8E887C;
+    --menu-hover:#2A251F;--menu-press:#342D24;
+    --focus:#8FA6FF;--focus-strong:#8FA6FF;
+    --mail-line:rgba(143,166,255,.55);
+    --seg-on-ink:#1E1C1A;--copied-ink:#10131F;
+    --toggle-shadow:0 1px 2px rgba(0,0,0,.4),0 8px 18px -12px rgba(0,0,0,.7);
+  }
+  /* quick, smooth cross-fade while the toggle is flipping */
+  html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{
+    transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease,stroke .35s ease,box-shadow .35s ease;
+  }
+  /* ============================================================
+     SPACING SYSTEM — same approved design, systematic gaps.
+     Base unit 8px (4px half-step). Space is named by intent,
+     not by number alone (Nathan Curtis / Braid / Atlassian):
+       inset  — equal padding inside a container
+       squish — padding with less top/bottom (buttons, chips)
+       stack  — vertical gap between things stacked in a column
+       inline — horizontal gap between things in a row
+     Rule: components carry no external margin. The layout that
+     contains them owns the gap (flex/grid `gap` on the parent,
+     or a margin declared by the layout context, never by the
+     component itself). No value is guessed between 12 and 14:
+     every gap below resolves to one of these tokens.
+     Scale (x100 = % of base): 050=4 100=8 150=12 200=16
+     250=20 300=24 400=32 500=40 600=48 700=56 800=64
+     900=72 1000=80 1200=96.
+     ============================================================ */
+  :root{
+    --inset-050:4px;--inset-100:8px;--inset-150:12px;--inset-200:16px;--inset-250:20px;--inset-300:24px;--inset-400:32px;--inset-500:40px;--inset-600:48px;--inset-700:56px;--inset-800:64px;--inset-900:72px;--inset-1000:80px;--inset-1200:96px;
+    --stack-050:4px;--stack-100:8px;--stack-150:12px;--stack-200:16px;--stack-250:20px;--stack-300:24px;--stack-400:32px;--stack-500:40px;--stack-600:48px;--stack-700:56px;--stack-800:64px;--stack-900:72px;--stack-1000:80px;--stack-1200:96px;
+    --inline-050:4px;--inline-100:8px;--inline-150:12px;--inline-200:16px;--inline-250:20px;--inline-300:24px;--inline-400:32px;--inline-500:40px;--inline-600:48px;--inline-700:56px;--inline-800:64px;--inline-900:72px;--inline-1000:80px;--inline-1200:96px;
+    --squish-xs:4px 12px;--squish-sm:8px 16px;--squish-md:12px 20px;--squish-lg:12px 24px;
+  }
+  /* ============================================================
+     RADIUS SYSTEM — two values, named by role, used everywhere:
+       --radius-btn   8px  every button and small control: primary
+                      and secondary buttons, chips, the segmented
+                      control, menu items, tooltips, icon buttons
+       --radius-card 16px  every card and panel: project, tool,
+                      bento and contact cards, the mobile menu
+       --radius-inner 8px  media and tiles nested inside a card
+                      (project image, tool visual, map, logo tile),
+                      one step down from the card that holds them
+     No other radius on a surface: the only exceptions are true
+     circles (status dots, 50%) and the hamburger lines' end caps.
+     ============================================================ */
+  :root{--radius-btn:8px;--radius-card:16px;--radius-inner:8px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .skip-link{
+    position:fixed;left:var(--inset-200);top:calc(-1 * var(--inset-800));z-index:60;
+    display:inline-flex;align-items:center;min-height:44px;padding:var(--squish-md);border-radius:var(--radius-btn);
+    background:var(--btn-bg);color:var(--btn-ink);text-decoration:none;font-size:13.5px;font-weight:500;
+    transition:top .25s ease;
+  }
+  .skip-link:focus{top:var(--inset-200)}
+  .copy:focus{outline:none}
+  .hero{position:relative;height:100vh;height:100dvh;min-height:660px;overflow:hidden;background:var(--bg)}
+  #dots{position:absolute;inset:0;width:100%;height:100%;display:block}
+

@@ -1,0 +1,170 @@
+  /* ---------- overlay sheets ---------- */
+  /* Page swap: the sheet's own background is opaque from the first
+     frame, so the previous page (hero headline included) is covered
+     instantly and never ghosts through a fading sheet. Only the
+     content inside makes one short rise/fade over that opaque
+     ground — a single motion, no double headlines. */
+  .sheet{
+    position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;
+    background:var(--bg);color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .sheet[hidden]{display:none}
+  .sheet .sheet-body{opacity:0;transform:translateY(10px);transition:opacity .28s ease,transform .28s cubic-bezier(.22,.8,.3,1)}
+  .sheet.open .sheet-body{opacity:1;transform:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .sheet-body h2:focus{outline:none}
+  .sheet-body{position:relative;z-index:1;width:min(92vw,860px);margin:var(--nav-h) auto 0;padding:clamp(var(--inset-400),6vh,var(--inset-800)) 0 var(--inset-1200)}
+  .sheet-body h2{font-weight:500;letter-spacing:-.035em;line-height:1.04;font-size:clamp(36px,4.6vw,62px)}
+  .sheet-body h2 .grey{display:block;color:var(--mute)}
+  .lede{margin-top:var(--stack-300);max-width:560px;color:var(--sub);font-size:clamp(15px,1.25vw,17.5px);line-height:1.55}
+  .lede strong{color:var(--ink);font-weight:600}
+
+  /* ---------- bento sheets (Work / Experience) ---------- */
+  :root{
+    --bpage:var(--bg);--bcard:#F5F3EF;--bhair:rgba(20,18,16,.07);
+    --bink:#1E1C1A;--bsec:#69655F;--bmut:#A7A39D;
+    --bchip:#E9E6E1;--blue:#0027FF;--bdark:#2A2624;
+    --bshadow:0 1px 2px rgba(30,28,26,.04),0 10px 28px -18px rgba(30,28,26,.18);
+    --bshadow-hi:0 2px 3px rgba(30,28,26,.05),0 18px 38px -18px rgba(30,28,26,.28);
+    --bhair-strong:rgba(20,18,16,.12);
+  }
+  :root[data-theme="dark"]{
+    --bcard:#211D18;--bhair:rgba(242,238,230,.08);
+    --bink:#F2EEE6;--bsec:#B4ADA1;--bmut:#8E887C;
+    --bchip:#2C2720;--blue:#7D96FF;--bdark:#EDE8DE;
+    --bshadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -18px rgba(0,0,0,.6);
+    --bshadow-hi:0 2px 3px rgba(0,0,0,.4),0 18px 38px -18px rgba(0,0,0,.75);
+    --bhair-strong:rgba(242,238,230,.16);
+  }
+  .sheet.bento{background:var(--bpage);color:var(--bink)}
+  .sheet.bento .sheet-body h2 .grey{color:var(--bmut)}
+  .sheet.bento .lede{color:var(--bsec)}
+  .sheet.bento .lede strong{color:var(--bink)}
+  .sheet-body.wide{width:min(94vw,1120px)}
+
+  /* Work header: headline + lede in a left text column, a
+     moderate rotating dot-matrix globe floating clear above
+     the open palm-up presenting hand (fully visible)
+     on the right, in one shared dot value finer and lighter
+     than the home hands, with a clear gap between the globe
+     and the fingertips. On mobile (below) the headline and
+     art share the top row with the lede full width
+     underneath, so it never wraps in a narrow column. */
+  .work-head{
+    display:grid;align-items:center;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"title globe" "lede globe";
+    column-gap:clamp(var(--inline-300),5vw,var(--inline-900));
+  }
+  .work-head h2{grid-area:title}
+  .work-head .lede{grid-area:lede}
+  .work-globe{
+    grid-area:globe;flex:none;display:block;
+    width:clamp(260px,29vw,360px);aspect-ratio:100/128;height:auto;
+  }
+  .sheet.open .work-globe{animation:globeIn .9s cubic-bezier(.22,.61,.21,1) both}
+  @keyframes globeIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  @media (min-width:761px){
+    /* Desktop: the art leaves the flow and rises into the nav
+       zone (behind the nav, never blocking its links), so the
+       header is only as tall as the headline + lede and the
+       first project card follows the description closely.
+       The composition scales down a little, same proportions,
+       so the hand still ends just above that card. */
+    #sheet-work .sheet-body{padding-top:var(--inset-400)}
+    .work-head{
+      position:relative;
+      grid-template-columns:minmax(0,1fr);
+      grid-template-areas:"title" "lede";
+      padding-right:calc(clamp(230px,21vw,285px) + clamp(var(--inline-300),4vw,var(--inline-700)));
+    }
+    .work-globe{
+      position:absolute;right:0;margin:0;
+      top:-110px;
+      width:clamp(230px,21vw,285px);aspect-ratio:100/128;
+      pointer-events:none;
+    }
+    #sheet-work .bento-grid{margin-top:var(--stack-500)}
+  }
+  @media (max-width:760px){
+    /* Mobile typography: the headline and the globe/hand share
+       the top row — headline left, optically centred on the
+       globe, art right — and the lede sits below both at full
+       width. Nothing wraps beside the art, so there is no
+       narrow ragged column and no orphaned last word. */
+    .work-head{
+      align-items:start;column-gap:var(--inline-200);
+      grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"title globe" "lede lede";
+    }
+    /* headline lines never break beside the globe, even if the
+       webfont is slow and a wider fallback is showing */
+    .work-head h2{
+      font-size:clamp(28px,9.15vw,42px);white-space:nowrap;
+      padding-top:clamp(var(--inset-200),7vw,var(--inset-400));
+    }
+    .work-globe{
+      width:min(180px,42vw);aspect-ratio:100/110;
+      justify-self:end;position:static;left:auto;
+      margin:0;
+    }
+    .work-head .lede{
+      margin-top:var(--stack-250);max-width:none;
+      font-size:clamp(15px,4.15vw,17px);line-height:1.55;
+      letter-spacing:-.01em;text-wrap:balance;
+    }
+  }
+  @media (min-width:481px) and (max-width:760px){
+    /* larger phones / small tablets: art scales up a little,
+       lede keeps a readable measure instead of stretching */
+    .work-globe{
+      width:min(220px,38vw);
+      margin:0;
+    }
+    .work-head .lede{max-width:600px}
+  }
+  @media (max-width:480px){
+    /* Phones: hand-set line breaks, balanced so all three lines
+       end at nearly the same point — a clean rag with no orphan.
+       The final line is emphasised as a whole phrase, so the
+       bold never starts awkwardly mid-line. */
+    .work-head .lede .lede-l{display:block}
+    .work-head .lede .lede-had{color:var(--bink);font-weight:600}
+  }
+  @media (max-width:349px){
+    /* very narrow phones: let the lede wrap naturally (balanced)
+       rather than forcing breaks that no longer fit */
+    .work-head .lede .lede-l{display:inline}
+  }
+
+  .bento-grid{
+    display:grid;grid-template-columns:repeat(12,1fr);gap:var(--stack-200);
+    margin-top:clamp(var(--stack-400),6vh,var(--stack-700));
+  }
+  .span4{grid-column:span 4}.span5{grid-column:span 5}
+  .span6{grid-column:span 6}.span12{grid-column:span 12}
+  .span7{grid-column:span 7}.span8{grid-column:span 8}
+  .side-stack{display:grid;gap:var(--stack-200);align-content:start}
+
+  .bcard{
+    position:relative;background:var(--bcard);border:1px solid var(--bhair);
+    border-radius:var(--radius-card);box-shadow:var(--bshadow);overflow:hidden;
+    padding:var(--inset-700) var(--inset-300) var(--inset-300);
+    transition:transform .35s cubic-bezier(.22,.61,.21,1),box-shadow .35s;
+  }
+  @media (hover:hover){
+    .bcard:hover{transform:translateY(-3px);box-shadow:var(--bshadow-hi)}
+  }
+  .sheet.open .bcard{animation:cardIn .65s cubic-bezier(.22,.61,.21,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .bchip{
+    position:absolute;top:var(--inset-200);left:var(--inset-200);z-index:5;
+    display:inline-flex;align-items:center;gap:var(--inline-100);
+    background:var(--bchip);border-radius:var(--radius-btn);padding:var(--squish-xs);
+    font-size:12.5px;font-weight:500;color:var(--bsec);letter-spacing:-.005em;
+  }
+  .bchip svg{width:13px;height:13px;fill:none;stroke:var(--bsec);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .swap{transition:opacity .28s ease,transform .28s ease}
+  .swap.out{opacity:0;transform:translateY(7px)}
+

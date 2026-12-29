@@ -1,0 +1,119 @@
+  /* ---------- responsive ---------- */
+  @media (max-width:760px){
+    :root{--nav-h:68px}
+    nav{justify-content:space-between;padding:var(--inset-200) var(--inset-200) var(--inset-100)}
+    .brand img{height:36px}
+    /* icon-only buttons: the invisible 48px tap boxes bleed
+       past the nav padding so the glyphs align with the
+       brand/title on the left edge */
+    .nav-actions{display:flex;align-items:center;margin-right:-12px}
+    .theme-btn{position:static;margin-left:auto;margin-right:0;flex:none}
+    /* inside a page (mobile only): header becomes a bar above the
+       sheet — page name left, hamburger right, signature hidden;
+       Home is the first link in the menu */
+    body.sheet-open nav{
+      gap:var(--inline-150);padding-left:var(--inset-200);padding-right:var(--inset-200);
+      background:var(--nav-bg);
+      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      box-shadow:inset 0 -1px 0 var(--nav-hair);
+    }
+    body.sheet-open .brand{display:none}
+    body.sheet-open .page-title{
+      display:inline-flex;align-items:center;min-height:44px;
+      font-weight:600;font-size:17px;letter-spacing:-.015em;white-space:nowrap;
+      animation:titleIn .35s cubic-bezier(.22,.8,.3,1) both;
+    }
+    /* hamburger: icon only like the theme toggle — two 24px
+       lines in an invisible 48px tap target, morphing to a
+       bare X when the menu opens */
+    .menu-btn{
+      display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--stack-100);
+      width:48px;height:48px;aspect-ratio:1;flex:none;cursor:pointer;
+      border:0;background:none;color:var(--ink);border-radius:var(--radius-btn);
+      transition:opacity .25s;
+    }
+    @media (hover:hover){.menu-btn:hover{opacity:.55}}
+    .menu-btn:active{opacity:.55}
+    .menu-btn span{
+      display:block;width:24px;height:2px;border-radius:2px;background:var(--ink);
+      transition:transform .3s cubic-bezier(.22,.8,.3,1);
+    }
+    nav.menu-open .menu-btn span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+    nav.menu-open .menu-btn span:nth-child(2){transform:translateY(-5px) rotate(-45deg)}
+    /* menu panel: plain off-white sheet under the header, no decoration */
+    nav .nav-links{
+      position:absolute;top:calc(100% + var(--stack-050));left:var(--inset-200);right:var(--inset-200);z-index:4;
+      display:block;padding:var(--inset-100);border-radius:var(--radius-card);
+      background:var(--bcard);border:1px solid var(--hair-16);
+      box-shadow:inset 0 1px 0 var(--panel-hi),0 28px 52px -26px rgba(0,0,0,.45);
+      opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;
+      transition:opacity .28s ease,transform .28s cubic-bezier(.22,.8,.3,1),visibility 0s linear .28s;
+    }
+    nav.menu-open .nav-links{
+      opacity:1;visibility:visible;transform:none;pointer-events:auto;
+      transition:opacity .28s ease,transform .28s cubic-bezier(.22,.8,.3,1),visibility 0s;
+    }
+    /* closing because a destination was tapped: no fade, so the panel
+       never hangs semi-transparent over the incoming page */
+    nav.menu-instant .nav-links{transition:none}
+    nav .nav-links a.link{
+      position:relative;z-index:1;
+      display:flex;align-items:center;
+      min-height:54px;padding:0 var(--inset-200);border-radius:var(--radius-btn);
+      font-size:16.5px;font-weight:500;letter-spacing:-.015em;color:var(--ink);
+      transition:background .2s,color .2s;
+    }
+    nav .nav-links a.link:not(:first-child)::before{
+      content:"";position:absolute;top:0;left:var(--inset-200);right:var(--inset-200);height:1px;
+      background:var(--hair-14);
+    }
+    nav .nav-links a.link.active::before,
+    nav .nav-links a.link.active + a.link::before{background:transparent}
+    /* right side: arrow when inactive, dot when this page is active */
+    nav .nav-links a.link::after{
+      content:"\2197";margin-left:auto;flex:none;width:18px;text-align:center;
+      color:var(--mute);font-size:15px;line-height:1;
+    }
+    nav .nav-links a.link.home-link{display:flex;font-weight:600}
+    /* the solid fill means "you are here" and nothing else:
+       the current page takes the full black bar (light fill in
+       dark mode) with the blue dot, while hover and press on
+       the other items only ever get a soft beige step. */
+    nav .nav-links a.link.active{
+      font-weight:600;text-decoration:none;
+      background:var(--btn-bg);color:var(--btn-ink);
+    }
+    nav .nav-links a.link.active::after{
+      content:"";width:7px;height:7px;margin-right:5.5px;border-radius:50%;
+      background:#2f7bff;
+    }
+    nav .nav-links a.link:not(.active):active{background:var(--menu-press)}
+    nav .nav-links a.link:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+    @media (hover:hover){
+      nav .nav-links a.link:not(.active):hover{background:var(--menu-hover)}
+      nav .nav-links a.link:not(.active):hover::after{color:var(--sub)}
+    }
+    .copy{top:20.5%}
+    .copy{gap:var(--stack-200)}
+    .cta-row{padding-top:var(--stack-100)}
+    .proj-links a{min-height:44px}
+    .seg-track{height:52px}
+    .seg-pill{height:44px}
+    .seg-track button{min-height:44px}
+    .sectors{
+      padding:0 var(--inset-300);
+      bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + var(--stack-300));
+    }
+    .tl-item{padding-left:var(--inset-500)}
+    .work-row{grid-template-columns:1fr}
+    .work-meta{order:-1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sheet,.link-row a,.brand img,.cta a,nav a.link,nav .nav-links,.menu-btn,.menu-btn span{transition:none}
+    .brand:hover img{transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .sheet .page-foot.foot-wait{opacity:1}
+    .cta:hover a,.cta-ghost:hover,.link-row a:hover,.mini-btn:hover,.tool-try:hover,.brand:hover img{transform:none}
+  }

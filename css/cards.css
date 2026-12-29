@@ -1,0 +1,288 @@
+  /* experience card — CV structure: organisation, Role line with
+     the years at the right, one summary line, hairline between entries */
+  .btl-card{display:flex;flex-direction:column}
+  .btl-mask{position:relative;flex:1;overflow:visible}
+  .btl-list{width:100%;padding:var(--inset-050) 0 0}
+  /* LinkedIn-style entry: rounded logo tile on the left, the
+     organisation / role / summary stack beside it */
+  .btl-item{
+    display:grid;grid-template-columns:52px minmax(0,1fr);
+    column-gap:var(--inline-200);
+    padding:var(--inset-250) 0;border-top:1px solid var(--bhair-strong);
+  }
+  .btl-item:first-child{border-top:0;padding-top:var(--inset-100)}
+  .btl-item:last-child{padding-bottom:var(--inset-050)}
+  .btl-logo{
+    grid-row:1/span 3;width:52px;height:52px;display:block;
+    border-radius:var(--radius-inner);object-fit:cover;box-sizing:border-box;
+    border:1px solid var(--bhair);
+  }
+  :root[data-theme="dark"] .btl-logo{border-color:rgba(242,238,230,.2)}
+  .btl-org{font-size:17.5px;font-weight:600;letter-spacing:-.015em;color:var(--bink);line-height:1.3}
+  .btl-meta{display:flex;justify-content:space-between;align-items:baseline;gap:var(--inline-200);margin-top:var(--stack-050)}
+  .btl-role{color:var(--bsec);font-size:14px;letter-spacing:-.005em}
+  .btl-role strong{color:var(--bink);font-weight:600}
+  .btl-role .at{color:var(--blue);font-weight:500}
+  .btl-date{flex:none;white-space:nowrap;color:var(--bmut);font-size:13.5px;font-weight:500;letter-spacing:.01em}
+  .btl-line{margin-top:var(--stack-100);max-width:58ch;color:var(--bsec);font-size:14px;line-height:1.55}
+
+  /* place card */
+  .saudi-map-wrap{position:relative;margin-top:0;height:clamp(272px,72vw,322px);border-radius:var(--radius-inner);overflow:hidden;background:var(--map-bg)}
+  .saudi-map{position:absolute;inset:0;width:100%;height:100%;display:block;animation:mapFloat 5.5s ease-in-out infinite alternate}
+  @keyframes mapFloat{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+  .map-tag{
+    position:absolute;left:var(--inset-150);bottom:var(--inset-150);z-index:2;background:var(--map-tag-bg);
+    border:1px solid var(--bhair);border-radius:var(--radius-btn);padding:var(--squish-xs);
+    font-size:12px;font-weight:500;color:var(--bsec);
+  }
+  .place-line{margin-top:var(--stack-200);color:var(--bsec);font-size:14.5px;line-height:1.55}
+  .place-line strong{color:var(--bink);font-weight:600}
+
+  /* capabilities card */
+  .cap-row{
+    display:flex;align-items:baseline;gap:var(--inline-150);
+    padding:var(--inset-150) 0;border-top:1px solid var(--bhair);
+    font-size:15px;font-weight:500;letter-spacing:-.01em;
+  }
+  .cap-row:first-of-type{border-top:0;padding-top:0}
+  .cap-row i{width:6px;height:6px;border-radius:50%;background:var(--blue);flex:none;transform:translateY(-2px)}
+  .cap-row span{color:var(--bmut);font-weight:400;font-size:13.5px}
+
+  /* how-it-works card (the bento's final block) */
+  .how-card{display:flex;flex-direction:column;min-height:252px}
+  .how-body{min-height:112px}
+  .how-title{font-size:27px;line-height:33px;font-weight:520;letter-spacing:-.02em}
+  .how-title .n{color:var(--bmut)}
+  .how-text{margin-top:var(--stack-100);max-width:54ch;color:var(--bsec);font-size:15px;line-height:1.55;letter-spacing:-.005em}
+  .seg{
+    position:relative;margin-top:auto;padding-top:var(--stack-300);
+  }
+  .seg-track{
+    position:relative;height:40px;border-radius:var(--radius-btn);background:var(--bchip);
+    display:flex;padding:var(--inset-050);
+  }
+  .seg-pill{
+    position:absolute;top:var(--inset-050);left:var(--inset-050);height:32px;border-radius:var(--radius-btn);background:var(--bdark);
+    transition:transform .42s cubic-bezier(.65,.05,.2,1);will-change:transform;
+  }
+  .seg-track button{
+    position:relative;z-index:1;flex:1;border:0;background:none;cursor:pointer;
+    font:500 13.5px 'Inter',system-ui,sans-serif;color:var(--bsec);letter-spacing:-.005em;border-radius:var(--radius-btn);
+    transition:color .3s;min-height:32px;
+  }
+  .seg-track button.on{color:var(--seg-on-ink)}
+
+  /* mini cross-link card */
+  .mini-card{display:flex;flex-direction:column;min-height:252px}
+  .mini-big{font-size:22px;line-height:1.32;font-weight:520;letter-spacing:-.018em}
+  .mini-big .mini-line{display:block}
+  .mini-big .grey{color:var(--bmut)}
+  .mini-btn{
+    margin-top:auto;align-self:flex-start;cursor:pointer;border:0;
+    display:inline-flex;align-items:center;gap:var(--inline-100);min-height:44px;
+    background:var(--bink);color:var(--seg-on-ink);border-radius:var(--radius-btn);padding:var(--squish-md);
+    font:500 14px 'Inter',system-ui,sans-serif;letter-spacing:-.01em;
+    transition:background .25s,transform .25s;
+  }
+  .mini-btn:hover{background:var(--blue);transform:translateY(-1px)}
+
+  /* project cards: one card per project */
+  .proj-card{display:flex;flex-direction:column;gap:var(--stack-250);padding:var(--inset-700) var(--inset-300) var(--inset-300)}
+  .proj-text{display:flex;flex-direction:column;gap:var(--stack-100)}
+  .proj-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--inline-200)}
+  .proj-head .proj-title{margin-top:0}
+  .proj-year{flex:none;color:var(--small-grey);font-size:13.5px;font-weight:500;letter-spacing:.02em}
+  /* every project image is the same 1110x636 frame, so the media
+     area takes that exact ratio and the card grows a little taller
+     to hold it — the whole project shows, nothing cropped off the
+     top or bottom, and every card keeps the same rhythm at any
+     width. No hover zoom: scaling would crop the edges again. */
+  .proj-media{position:relative;aspect-ratio:1119/645;border-radius:var(--radius-inner);overflow:hidden;background:var(--bchip)}
+  .proj-media img{width:100%;height:100%;object-fit:contain;display:block}
+  .proj-sector{margin-top:var(--stack-250);font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+  .proj-title{margin-top:0;font-size:26px;line-height:1.15;font-weight:520;letter-spacing:-.02em}
+  .proj-desc{margin-top:0;color:var(--bsec);font-size:15px;line-height:1.6;letter-spacing:-.005em}
+  .proj-links{display:flex;flex-wrap:wrap;gap:var(--stack-150) var(--inline-150);margin-top:auto;padding-top:var(--stack-050);min-height:44px;align-items:center}
+  /* a reference inside a card is a hyperlink, not a button:
+     black underlined text with the external arrow, no fill,
+     no button chrome — the filled button is reserved for actions. Ink,
+     not blue: --bink is near-black in light and turns warm
+     off-white in dark, so the link stays the darkest text
+     on the card in either theme. */
+  .proj-links a{
+    color:var(--bink);font-size:14px;font-weight:500;
+    display:inline-flex;align-items:center;min-height:44px;
+    text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;
+    text-decoration-color:color-mix(in srgb,var(--bink) 38%,transparent);
+    transition:text-decoration-color .25s;
+  }
+  .proj-links a:hover{text-decoration-color:var(--bink)}
+  .proj-links .proj-meta{color:var(--bmut);font-size:13.5px;font-weight:500}
+
+  /* tools section: products built solo, set apart from client
+     work by a hairline and its own heading. One tool today, so
+     its card takes the full row as a feature; the 12-column
+     grid is ready for two span6 cards (or three span4) later
+     without the section ever looking empty. */
+  .tools{
+    margin-top:clamp(var(--stack-700),9vh,var(--stack-1000));
+    padding-top:clamp(var(--inset-500),6vh,var(--inset-700));
+    border-top:1px solid var(--bhair-strong);
+  }
+  .tools-title{font-weight:500;letter-spacing:-.03em;line-height:1.06;font-size:clamp(30px,3.4vw,44px)}
+  .tools-title .grey{display:block;color:var(--bmut)}
+  .tools-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--stack-200);margin-top:clamp(var(--stack-300),4.5vh,var(--stack-500))}
+  .tool-card{
+    position:relative;grid-column:span 12;
+    display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+    gap:clamp(var(--inline-300),4vw,var(--inline-600));align-items:stretch;
+    background:var(--bcard);border:1px solid var(--bhair);
+    border-radius:var(--radius-card);box-shadow:var(--bshadow);overflow:hidden;
+    padding:var(--inset-300);
+    transition:transform .35s cubic-bezier(.22,.61,.21,1),box-shadow .35s;
+  }
+  @media (hover:hover){
+    .tool-card:hover{transform:translateY(-3px);box-shadow:var(--bshadow-hi)}
+  }
+  .sheet.open .tool-card{animation:cardIn .65s cubic-bezier(.22,.61,.21,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+  /* a window into the product, framed by the site: the panel
+     takes the page beige itself inside the lighter card, ink
+     dots on top; in dark it steps down to the page's
+     dark surface with light dots */
+  .tool-visual{position:relative;border-radius:var(--radius-inner);overflow:hidden;background:var(--bg);border:1px solid var(--bhair);min-height:252px}
+  .tool-visual canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .tool-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  /* Inkbleed ships frame-aspect variants (desktop 4:3, wide
+     2.5:1, mobile 1.35:1) with the paper texture extended
+     edge to edge and the type inside a safe area, so cover
+     fills the frame with no letterbox and no cropped letters
+     at any width. */
+  .tool-text{display:flex;flex-direction:column;justify-content:center;gap:var(--stack-200);padding:var(--inset-100) var(--inset-100) var(--inset-100) 0}
+  .tool-head{display:flex;flex-direction:column;gap:var(--stack-100)}
+  .tool-title{font-size:30px;line-height:1.15;font-weight:520;letter-spacing:-.02em}
+  .tool-desc{color:var(--bsec);font-size:15.5px;line-height:1.6;letter-spacing:-.005em;max-width:46ch}
+  .tool-links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--inline-150);margin-top:var(--stack-050)}
+  .tool-try{
+    display:inline-flex;align-items:center;gap:var(--inline-100);min-height:44px;
+    background:var(--bink);color:var(--seg-on-ink);border-radius:var(--radius-btn);padding:var(--squish-md);
+    font-size:14px;font-weight:500;letter-spacing:-.01em;text-decoration:none;
+    transition:background .25s,transform .25s;
+  }
+  .tool-try:hover{background:var(--blue);transform:translateY(-1px)}
+  /* secondary beside the filled Try button: bare GitHub glyph
+     only, in the same icon system as Contact — a clearly
+     visible 26px glyph centred in an invisible 48px tap
+     target, opacity on hover, no chrome. The negative margin
+     bleeds the tap box toward the button so the glyph itself
+     sits a balanced step from its edge. */
+  .tool-github{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:48px;height:48px;aspect-ratio:1;flex:none;
+    margin-left:calc(-1 * var(--inline-100));
+    color:var(--bink);text-decoration:none;border-radius:var(--radius-btn);
+    transition:opacity .25s;
+  }
+  @media (hover:hover){.tool-github:hover{opacity:.55}}
+  .tool-github:active{opacity:.55}
+  .tool-github svg{width:26px;height:26px;flex:none;display:block;fill:currentColor}
+  @media (max-width:760px){
+    .tool-card{grid-template-columns:minmax(0,1fr);gap:var(--stack-300);padding:var(--inset-200)}
+    .tool-visual{min-height:216px}
+    .tool-text{padding:0 var(--inset-050) var(--inset-100)}
+    .tool-title{font-size:25px}
+    .tool-desc{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sheet.open .tool-card{animation:none}
+    .tool-card,.tool-try,.tool-github{transition:none}
+    .tool-card:hover,.tool-try:hover,.tool-github:hover{transform:none}
+  }
+
+  /* impact block */
+  .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--inline-300);margin-top:var(--stack-100)}
+  .impact-item{border-top:1px solid var(--bhair);padding-top:var(--inset-200)}
+  .impact-num{font-size:46px;font-weight:520;letter-spacing:-.035em;line-height:1}
+  .impact-num em{font-style:normal;color:var(--blue)}
+  .impact-label{margin-top:var(--stack-150);color:var(--bsec);font-size:14.5px;line-height:1.5;letter-spacing:-.01em}
+  .impact-src{display:block;margin-top:var(--stack-300);font-size:12px;color:var(--bmut)}
+
+  /* Experience grid, desktop: the CV card runs the full left
+     column while Based in, Capabilities and How I work stack in
+     the right column to the same depth, so no dead space sits
+     under Capabilities; The work itself closes as a full-width
+     band. Content and order are unchanged — the side-stack
+     wrapper simply dissolves into the grid. */
+  @media (min-width:1021px){
+    #sheet-experience .btl-card{grid-column:1/8;grid-row:1/4}
+    #sheet-experience .side-stack{display:contents}
+    #sheet-experience .place-card{grid-column:8/13;grid-row:1}
+    #sheet-experience .cap-card{grid-column:8/13;grid-row:2}
+    #sheet-experience .how-card{grid-column:8/13;grid-row:3}
+    #sheet-experience .mini-card{
+      grid-column:1/13;grid-row:4;min-height:0;
+      flex-direction:row;align-items:center;justify-content:space-between;
+      gap:var(--inline-600);padding-bottom:var(--inset-400);
+    }
+    #sheet-experience .mini-btn{margin-top:0;flex:none}
+    /* deliberate two lines beside the button, at full size */
+    /* if the right column runs deeper, the CV entries breathe
+       apart to meet it instead of leaving a hollow card foot */
+    #sheet-experience .btl-list{height:100%}
+    #sheet-experience .btl-group{
+      display:flex;flex-direction:column;justify-content:space-between;height:100%;
+    }
+  }
+  /* wherever the Capabilities card is stretched to a neighbour's
+     depth (tablet), its rows share the height as a ledger */
+  @media (min-width:761px){
+    .cap-card{display:flex;flex-direction:column}
+    .cap-row{flex:1;align-items:center}
+    .cap-row i{transform:none}
+  }
+
+  /* bento responsive */
+  @media (max-width:1020px){
+    .btl-card{grid-column:span 12}
+    .side-stack{grid-column:span 12;grid-template-columns:1fr 1fr}
+    .how-card{grid-column:span 12}
+    .mini-card{grid-column:span 12;min-height:0}
+    .mini-btn{margin-top:var(--stack-300)}
+  }
+  @media (max-width:760px){
+    .bento-grid{gap:var(--stack-200)}
+    .bcard{padding:var(--inset-700) var(--inset-250) var(--inset-300)}
+    .span4,.span5,.span6,.span7,.span8,.span12{grid-column:span 12}
+    .side-stack{grid-template-columns:1fr}
+    .proj-card{padding:var(--inset-200) var(--inset-200) var(--inset-250)}
+    .proj-card .bchip{display:none}
+    
+    .proj-title{font-size:23px}
+    .proj-desc{font-size:14.5px;line-height:1.55}
+    /* Experience, mobile: same CV structure, tighter */
+    .btl-list{padding:0}
+    .btl-item{grid-template-columns:44px minmax(0,1fr);column-gap:var(--inline-150);padding:var(--inset-200) 0}
+    .btl-logo{width:44px;height:44px;border-radius:var(--radius-inner)}
+    .btl-item:first-child{padding-top:var(--inset-050)}
+    .btl-org{font-size:16.5px}
+    .btl-meta{gap:var(--inline-150);margin-top:var(--stack-050)}
+    .btl-role{font-size:13.5px}
+    .btl-date{font-size:13px}
+    .btl-line{margin-top:var(--stack-050);font-size:13.5px;line-height:1.5}
+    /* Capabilities, mobile: clean stacked list, title then note */
+    .cap-row{display:grid;grid-template-columns:6px 1fr;column-gap:var(--inline-150);row-gap:var(--stack-050);align-items:start;padding:var(--inset-200) 0;font-size:15.5px}
+    .cap-row i{margin-top:var(--stack-100);transform:none}
+    .cap-row span{grid-column:2;font-size:13.5px;line-height:1.45}
+    .impact-grid{grid-template-columns:1fr 1fr;gap:var(--inline-250)}
+    .how-body{min-height:128px}
+    .how-title{font-size:24px;line-height:30px}
+    .seg-track button{font-size:12.5px}
+    .impact-num{font-size:40px}
+    /* the same deliberate two lines, eased a step for the phone */
+    .mini-big{font-size:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sheet.open .bcard{animation:none}
+    .bcard,.swap,.seg-pill,.proj-media img{transition:none}
+    .bcard:hover{transform:none}
+  }
+
